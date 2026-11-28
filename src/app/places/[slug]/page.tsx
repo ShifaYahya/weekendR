@@ -27,7 +27,7 @@ export default async function PlacePage({ params }: P) {
   const open = placeOpenAt(p.hours);
   const station = p.metro ? stationBySlug(p.metro.station) : null;
   const events = (await allEvents()).filter(e => e.placeId === p.id && new Date(e.endsAt) > new Date());
-  const nearby = (await findPlaces()).filter(x => x.id !== p.id).map(x => ({ x, km: haversineKm(p, x) })).sort((a, b) => a.km - b.km).slice(0, 4);
+  const nearby = (await findPlaces()).filter(x => x.id !== p.id && !x.approx && !p.approx).map(x => ({ x, km: haversineKm(p, x) })).sort((a, b) => a.km - b.km).slice(0, 4);
   return (
     <article>
       <Track type="place" id={p.id} />
@@ -39,11 +39,13 @@ export default async function PlacePage({ params }: P) {
           <h1 className="font-display font-extrabold text-4xl md:text-5xl tracking-tight">{p.name[l]}</h1>
           <p className="text-xl text-muted">{p.summary[l]}</p>
           <p className="max-w-[65ch] text-[17px] leading-relaxed">{p.description[l]}</p>
+          <a href={mapsUrl(p.name.en)} target="_blank" rel="noopener" data-track="directions" className="btn-primary w-fit"><Navigation className="size-5" />{l === "ar" ? "افتح في خرائط جوجل" : "Open in Google Maps"}</a>
+          {p.approx && <p className="text-xs text-muted">{l === "ar" ? "خرائط جوجل تعرض الفرع الأقرب لك." : "Google Maps shows the exact location and the branch nearest you."}</p>}
         </div>
         <aside className="lg:sticky lg:top-24 h-fit space-y-4 lg:mt-12">
           <div className="card p-5 space-y-4 shadow-soft">
             {open !== null && <p className={`inline-flex items-center gap-2 font-bold ${open ? "text-ok" : "text-muted"}`}><i className={`size-2 rounded-full ${open ? "bg-mint animate-live" : "bg-muted"}`} />{open ? d.card.openNow : d.card.closed}</p>}
-            <Row icon={<Tag className="size-5" />} label={d.place.price} value={priceLabel(p.price, d, l) + (p.priceLevel ? ` · ${"$".repeat(p.priceLevel)}` : "")} />
+            <Row icon={<Tag className="size-5" />} label={d.place.price} value={p.price.kind === "tba" ? (p.priceLevel ? "$".repeat(p.priceLevel) : (l === "ar" ? "شوف المنيو" : "See menu")) : priceLabel(p.price, d, l) + (p.priceLevel ? ` · ${"$".repeat(p.priceLevel)}` : "")} />
             <Row icon={<Clock className="size-5" />} label={d.place.hours} value={p.hours?.length ? (
               <ul className="space-y-0.5">{p.hours.map((h, i) => <li key={i} className="tabular">{h.days.length === 7 ? d.card.daily : h.days.map(x => DAY[l][x]).join(l === "ar" ? "، " : ", ")} · {h.open}–{h.close}</li>)}</ul>
             ) : p.hoursNote?.[l] ?? "—"} />
@@ -62,10 +64,12 @@ export default async function PlacePage({ params }: P) {
         </aside>
       </div>
       {events.length > 0 && <section className="container mt-14"><h2 className="section-title mb-5">{d.place.whatsOn}</h2><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{events.map(e => <EventCard key={e.id} e={e} l={l} d={d} />)}</div></section>}
-      <section className="container mt-14">
+      {nearby.length === 0 && <section className="container mt-14"><h2 className="section-title mb-5">{d.event.similar}</h2>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{(await findPlaces({ kind: p.kind })).filter(x => x.id !== p.id).slice(0, 4).map(x => <PlaceCard key={x.id} p={x} l={l} d={d} />)}</div></section>}
+      {nearby.length > 0 && <section className="container mt-14">
         <h2 className="section-title mb-5">{d.event.nearby}</h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{nearby.map(({ x, km }) => <div key={x.id} className="space-y-1.5"><PlaceCard p={x} l={l} d={d} /><p className="text-xs text-muted px-1 font-mono">{km < 1.2 ? d.card.walk(Math.max(2, Math.round(km * 13))) : `~${driveMin(km)} ${d.common.minutes} ${l === "ar" ? "بالسيارة" : "drive"}`}</p></div>)}</div>
-      </section>
+      </section>}
     </article>
   );
 }

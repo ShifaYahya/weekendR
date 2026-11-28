@@ -1,5 +1,6 @@
 import type { Place } from "../types";
 import { photo } from "./photos";
+import { MORE_PLACES } from "./places-more";
 
 /* Real Riyadh places. Prices and hours come from the linked sources, checked 28 Nov 2026.
    Where sources disagree we show the official figure, or "from" the lowest confirmed price.
@@ -7,7 +8,7 @@ import { photo } from "./photos";
 const C = "2026-11-28";
 const ALL = [0, 1, 2, 3, 4, 5, 6];
 
-export const PLACES: Place[] = [
+const BASE_PLACES: Place[] = [
   {
     id: "p-at-turaif", slug: "at-turaif", kind: "attraction",
     name: { en: "At-Turaif, Diriyah", ar: "حي الطريف، الدرعية" },
@@ -298,6 +299,8 @@ export const PLACES: Place[] = [
     photo: photo("kabsa"), sourceUrl: "https://guide.michelin.com/en/riyadh-province/riyadh_2555317/restaurant/takya", checkedAt: C, tags: ["saudi-food"]
   }
 ];
+
+export const PLACES: Place[] = [...BASE_PLACES, ...MORE_PLACES.filter(m => !BASE_PLACES.some(b => b.slug === m.slug))];
 
 export const placeById = (id?: string | null) => PLACES.find(p => p.id === id);
 export const placeBySlug = (slug: string) => PLACES.find(p => p.slug === slug);

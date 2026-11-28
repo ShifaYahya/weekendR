@@ -54,12 +54,14 @@ export function PlaceCard({ p, l, d }: { p: Place; l: Locale; d: Dict }) {
           <h3 className="font-display font-extrabold text-lg leading-tight">{p.name[l]}</h3>
           <p className="text-sm text-muted line-clamp-2">{p.summary[l]}</p>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-sm">
-            <span className="font-semibold">{p.priceLevel ? "$".repeat(p.priceLevel) : priceShort(p.price, d)}</span>
+            {(p.priceLevel || p.price.kind !== "tba") && <span className="font-semibold">{p.priceLevel ? "$".repeat(p.priceLevel) : priceShort(p.price, d)}</span>}
             {st && p.metro && <span className="inline-flex items-center gap-1 text-muted"><TrainFront className="size-3.5" />{st.name[l]} · {d.card.walk(p.metro.walkMin)}</span>}
           </div>
         </div>
       </Link>
       <div className="absolute top-3 end-3"><SaveButton type="place" id={p.id} label={d.event.save} savedLabel={d.event.saved} /></div>
+      <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name.en}, Riyadh`)}`} target="_blank" rel="noopener" aria-label={`${p.name[l]} · Google Maps`}
+        className="absolute bottom-3 end-3 inline-flex items-center gap-1 rounded-full bg-surface border border-line px-2.5 py-1 text-xs font-bold hover:border-pink/60"><MapPin className="size-3.5 text-pink-ink" />{l === "ar" ? "الخريطة" : "Map"}</a>
     </article>
   );
 }

@@ -8,12 +8,13 @@ import type { EventItem, Place } from "./types";
 import { isLive, overlaps, scopeRange, type Scope } from "./time";
 import { nearestStation } from "./metro";
 
-const withMetro = <T extends { lat: number; lng: number; metro?: unknown }>(x: T): T => {
+const withMetro = <T extends { lat: number; lng: number; metro?: unknown; approx?: boolean }>(x: T): T => {
+  if (x.approx) return { ...x, metro: null };
   const n = nearestStation(x.lat, x.lng, 1.2);
   return { ...x, metro: n ? { station: n.station, walkMin: n.walkMin } : null };
 };
 
-const SEED_VERSION = "2026-11-28.2";
+const SEED_VERSION = "2026-11-28.3";
 
 /** Insert built-in listings once per seed version. Admin edits are kept (on conflict do nothing). */
 const ensureSeed = cache(async () => {

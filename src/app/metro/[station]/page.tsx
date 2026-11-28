@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight, Car, Footprints, MapPin, Navigation, Store, TrainFront, Landmark as LandmarkIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, Car, Coffee, Footprints, Gamepad2, MapPin, Navigation, ShoppingBag, Store, TrainFront, UtensilsCrossed, ShoppingCart, Landmark as LandmarkIcon } from "lucide-react";
 import { getDict } from "@/lib/locale";
 import { allEvents, findPlaces } from "@/lib/repo";
 import { METRO_LINES, METRO_STATIONS, stationBySlug } from "@/lib/data/taxonomy";
@@ -27,9 +27,10 @@ export default async function StationPage({ params }: P) {
   const [places, events] = await Promise.all([findPlaces(), allEvents()]);
   const live = events.filter(e => new Date(e.endsAt) > new Date());
 
-  const ours = info ? places.map(p => ({ p, km: haversineKm(info, p) })).filter(x => x.km <= 1.2).sort((a, b) => a.km - b.km) : [];
+  const ours = info ? places.filter(p => !p.approx).map(p => ({ p, km: haversineKm(info, p) })).filter(x => x.km <= 1.2).sort((a, b) => a.km - b.km) : [];
   const ourEvents = info ? live.filter(e => haversineKm(info, e) <= 1.2) : [];
-  const rides = info ? places.map(p => ({ p, km: haversineKm(info, p) })).filter(x => x.km > 1.2 && x.km <= 7).sort((a, b) => a.km - b.km).slice(0, 6) : [];
+  const area = info ? places.filter(p => p.approx).map(p => ({ p, km: haversineKm(info, p) })).filter(x => x.km <= 2.5).sort((a, b) => a.km - b.km).slice(0, 8) : [];
+  const rides = info ? places.filter(p => !p.approx).map(p => ({ p, km: haversineKm(info, p) })).filter(x => x.km > 1.2 && x.km <= 7).sort((a, b) => a.km - b.km).slice(0, 6) : [];
   const ourNames = new Set(ours.map(x => x.p.name.en.toLowerCase()));
   const landmarks = (info?.near ?? []).filter(x => ![...ourNames].some(n => n.includes(x.en.toLowerCase().split(" ")[0]) && x.m < 700 && n.includes(x.en.toLowerCase())));
   const band = (a: number, b: number) => landmarks.filter(x => x.walk > a && x.walk <= b);
@@ -66,6 +67,29 @@ export default async function StationPage({ params }: P) {
             <span className="text-muted">·</span>
             {next ? <Link className="hover:text-pink-ink inline-flex items-center gap-0.5" href={`/metro/${next}`}>{stationBySlug(next)?.name[l]}<ArrowRight className="size-3 rtl:rotate-180" /></Link> : <span className="text-muted">{ar ? "نهاية" : "End"}</span>}</li>)}</ul></div>
       </section>
+
+      {info && (
+        <section className="rounded-xl3 p-5 md:p-6 text-plum" style={{ background: "linear-gradient(135deg,#FFAFCC55,#FFC4A855,#FFE29A55)" }}>
+          <h2 className="font-display font-extrabold text-xl">{ar ? "وش حول المحطة على خرائط جوجل" : "Around this station on Google Maps"}</h2>
+          <p className="text-sm text-plum/80 mt-1">{ar ? "نتائج مباشرة ومحدّثة حول المحطة بالضبط، مع التقييمات والاتجاهات." : "Live, up-to-date results around this exact station, with ratings and directions."}</p>
+          <div className="mt-4 grid grid-cols-2 sm:grid-cols-5 gap-2">
+            {([["cafes", ar ? "مقاهي" : "Cafés", Coffee], ["restaurants", ar ? "مطاعم" : "Restaurants", UtensilsCrossed], ["shopping+mall", ar ? "تسوق ومولات" : "Shopping", ShoppingBag], ["family+entertainment+arcade+bowling", ar ? "ألعاب وترفيه" : "Gaming & fun", Gamepad2], ["supermarket", ar ? "سوبرماركت" : "Supermarkets", ShoppingCart]] as const).map(([q, label, Icon]) => (
+              <a key={q} href={`https://www.google.com/maps/search/${q}/@${info.lat},${info.lng},16z`} target="_blank" rel="noopener" className="flex items-center gap-2 rounded-2xl bg-cream/90 px-3 py-3 font-display font-bold hover:bg-cream hover:-translate-y-0.5 transition"><Icon className="size-5 text-pink-ink" />{label}</a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {area.length > 0 && (
+        <Group icon={<Coffee className="size-5" />} title={ar ? "مقاهي ومطاعم وترفيه في المنطقة" : "Cafés, food & fun in the area"} sub={ar ? "مواقع تقريبية" : "Approximate pins"}>
+          <ul>{area.map(({ p }) => (
+            <li key={p.id} className="flex items-center justify-between gap-4 py-2.5 border-b border-line last:border-0">
+              <div className="min-w-0"><Link href={`/places/${p.slug}`} className="font-display font-bold text-lg hover:text-pink-ink">{p.name[l]}</Link><p className="text-xs text-muted line-clamp-1">{p.summary[l]}</p></div>
+              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name.en}, Riyadh`)}`} target="_blank" rel="noopener" className="shrink-0 btn-ghost btn-sm">{ar ? "الخريطة" : "Map"}</a>
+            </li>))}</ul>
+          <p className="text-xs text-muted mt-2">{ar ? "هذه في نفس المنطقة تقريبًا؛ افتح الخريطة لمعرفة المسافة الدقيقة من المحطة." : "These are in the same part of town; open the map for the exact distance from the station."}</p>
+        </Group>
+      )}
 
       <Group icon={<Store className="size-5" />} title={d.metro.inside} sub={ar ? "قبل البوابات أو بعدها" : "Before or after the gates"}>
         <div className="rounded-2xl bg-sunk p-4 text-sm">

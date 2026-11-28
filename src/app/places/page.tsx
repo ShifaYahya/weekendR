@@ -7,10 +7,10 @@ import { Stagger } from "@/components/Reveal";
 import { Empty } from "@/components/Bits";
 
 export const metadata: Metadata = { title: "Places to go in Riyadh" };
-const KINDS = ["attraction", "museum", "park", "cafe", "restaurant", "zone", "shopping"] as const;
+const KINDS = ["cafe", "restaurant", "shopping", "fun", "attraction", "museum", "park", "zone"] as const;
 const KIND_L: Record<string, { en: string; ar: string }> = {
   attraction: { en: "Attractions", ar: "معالم" }, museum: { en: "Museums", ar: "متاحف" }, park: { en: "Parks", ar: "حدائق" }, cafe: { en: "Cafés", ar: "مقاهي" },
-  restaurant: { en: "Restaurants", ar: "مطاعم" }, zone: { en: "Riyadh Season zones", ar: "مناطق الموسم" }, shopping: { en: "Shopping & souqs", ar: "أسواق" }
+  restaurant: { en: "Restaurants", ar: "مطاعم" }, zone: { en: "Riyadh Season zones", ar: "مناطق الموسم" }, shopping: { en: "Malls & shopping", ar: "مولات وتسوق" }, fun: { en: "Gaming & fun", ar: "ألعاب وترفيه" }
 };
 
 export default async function Places({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
@@ -28,8 +28,13 @@ export default async function Places({ searchParams }: { searchParams: Promise<R
         <Link href="/places?free=1" data-on={sp.free === "1"} className="chip">{d.card.free}</Link>
         <Link href="/places?metro=1" data-on={sp.metro === "1"} className="chip">{d.filters.metroOnly}</Link>
       </div>
-      {places.length ? <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{places.map(p => <PlaceCard key={p.id} p={p} l={l} d={d} />)}</Stagger>
-        : <Empty title={l === "ar" ? "لا توجد أماكن هنا بعد" : "No places here yet"} body={CATEGORIES.length ? undefined : ""} />}
+      {!places.length ? <Empty title={l === "ar" ? "لا توجد أماكن هنا بعد" : "No places here yet"} body={CATEGORIES.length ? undefined : ""} />
+        : sp.kind || sp.free || sp.metro ? <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{places.map(p => <PlaceCard key={p.id} p={p} l={l} d={d} />)}</Stagger>
+        : KINDS.map(k => { const list = places.filter(p => p.kind === k); if (!list.length) return null; return (
+            <section key={k} id={k} className="space-y-4 scroll-mt-24">
+              <div className="flex items-end justify-between gap-3"><h2 className="section-title">{KIND_L[k][l]} <span className="text-muted font-sans text-base font-normal">· {list.length}</span></h2><Link href={link(k)} className="text-sm font-bold text-pink-ink">{l === "ar" ? "عرض الكل" : "See all"} →</Link></div>
+              <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{list.slice(0, 8).map(p => <PlaceCard key={p.id} p={p} l={l} d={d} />)}</Stagger>
+            </section>); })}
     </div>
   );
 }

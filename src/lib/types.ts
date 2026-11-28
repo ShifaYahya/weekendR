@@ -39,7 +39,8 @@ export type OpeningHours = { days: number[]; open: string; close: string }[]; //
 export type Place = {
   id: string;
   slug: string;
-  kind: "attraction" | "cafe" | "restaurant" | "park" | "museum" | "shopping" | "zone" | "venue";
+  kind: "attraction" | "cafe" | "restaurant" | "park" | "museum" | "shopping" | "zone" | "venue" | "fun";
+  approx?: boolean;   // pin placed at the district, not the exact door
   name: L10n;
   summary: L10n;
   description: L10n;

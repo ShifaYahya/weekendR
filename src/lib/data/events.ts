@@ -108,7 +108,7 @@ export const EVENTS: EventItem[] = [
     title: { en: "Al Suwaidi Park cultural nights", ar: "ليالي ثقافية في حديقة السويدي" },
     summary: { en: "Free Riyadh Season celebrations of the region's cultures. Book a free ticket first.", ar: "احتفالات مجانية بثقافات المنطقة ضمن موسم الرياض. احجز تذكرة مجانية أولًا." },
     description: {
-      en: "Al Suwaidi Park hosts community cultural celebrations on 3–4, 10–11 and 12 December, with a tribute show on 18 December. Entry is free but must be booked in advance on WeBook.",
+      en: "Al Suwaidi Park hosts community cultural celebrations: Indonesia and the Philippines on 3–4 December, Bangladesh on 10–11 December (handicrafts and pop-up food stalls) and India on 12 December, with a Miss Rachel tribute show for kids on 18 December. Entry is free but must be booked in advance on WeBook.",
       ar: "تستضيف حديقة السويدي احتفالات ثقافية للجاليات في 3–4 و10–11 و12 ديسمبر، مع عرض تكريمي في 18 ديسمبر. الدخول مجاني لكن يجب الحجز مسبقًا عبر ويبوك."
     },
     venueName: { en: "Al Suwaidi Park", ar: "حديقة السويدي" }, area: "downtown", lat: 24.5920, lng: 46.6800,
@@ -122,11 +122,11 @@ export const EVENTS: EventItem[] = [
     title: { en: "MDLBEAST Soundstorm", ar: "ساوندستورم من MDLBEAST" },
     summary: { en: "The region's biggest music festival. Line-up and prices on the official site.", ar: "أكبر مهرجان موسيقي في المنطقة. البرنامج والأسعار على الموقع الرسمي." },
     description: {
-      en: "Soundstorm is listed for 3 December 2026. Check MDLBEAST's site for stages, line-up and ticket tiers before you go.",
+      en: "Soundstorm is listed for Thursday 3 December 2026 from 6pm at Banban. Check MDLBEAST's site for stages, line-up and ticket tiers before you go.",
       ar: "ساوندستورم مدرج بتاريخ 3 ديسمبر 2026. راجع موقع MDLBEAST للمسارح والبرنامج وفئات التذاكر."
     },
     venueName: { en: "Banban, Riyadh", ar: "بنبان، الرياض" }, area: "north", lat: 24.9900, lng: 46.5300,
-    startsAt: d("2026-12-03", "00:00"), endsAt: d("2026-12-04", "00:00"), timeTBA: true,
+    startsAt: d("2026-12-03", "18:00"), endsAt: d("2026-12-04", "03:00"),
     categories: ["music", "date-night"], price: { kind: "tba" }, organizer: "MDLBEAST", booking: "https://mdlbeast.com",
     photo: photo("concert2"), sourceUrl: "https://calendar.scoopempire.com/events/riyadh/", checkedAt: C
   },
@@ -181,10 +181,10 @@ export const EVENTS: EventItem[] = [
     title: { en: "Six Kings Slam 2026", ar: "بطولة الملوك الستة 2026" },
     summary: { en: "Six of tennis's biggest names in a three-night exhibition tournament.", ar: "ستة من أكبر نجوم التنس في بطولة استعراضية على ثلاث ليالٍ." },
     description: {
-      en: "The Six Kings Slam moves to 27–30 December this year, played across three nights at The Venue in Riyadh. Tickets start at SAR 200 (GA2), with GA1 at SAR 500 and VIP boxes at SAR 2,125.",
+      en: "The Six Kings Slam moves to 27–30 December this year, played across three nights at ANB Arena in Riyadh, and streamed on Netflix. Tickets start at SAR 200 (GA2), with GA1 at SAR 500 and VIP boxes at SAR 2,125.",
       ar: "تنتقل بطولة الملوك الستة هذا العام إلى 27–30 ديسمبر، على ثلاث ليالٍ في ذا فينيو بالرياض. تبدأ التذاكر من 200 ريال (GA2)، وGA1 بـ500 ريال، والمقصورات VIP بـ2,125 ريالًا."
     },
-    venueName: { en: "The Venue, Riyadh", ar: "ذا فينيو، الرياض" }, area: "hittin", lat: 24.7720, lng: 46.6010,
+    venueName: { en: "ANB Arena, Riyadh", ar: "أرينا البنك العربي، الرياض" }, area: "hittin", lat: 24.7720, lng: 46.6010,
     startsAt: d("2026-12-27", "00:00"), endsAt: d("2026-12-31", "00:00"), timeTBA: true,
     categories: ["sports", "date-night"], price: { kind: "from", amount: 200 }, organizer: "Riyadh Season", booking: "https://webook.com/en",
     photo: photo("tennis"), sourceUrl: "https://webook.com/blog/riyadh-season-2026-dates-zones-tickets/", checkedAt: C, featured: true
@@ -251,6 +251,36 @@ export const EVENTS: EventItem[] = [
     startsAt: d("2026-11-01", "16:00"), endsAt: d("2027-03-09", "00:00"), timeTBA: true,
     categories: ["shopping", "culture", "music", "food"], price: { kind: "free" }, organizer: "Riyadh Season",
     photo: photo("zal"), sourceUrl: "https://www.listmag.com/en/see-do/events-entertainment/unmissable-events-already-confirmed-for-riyadh-season-3741", checkedAt: C
+  },
+  {
+    id: "e-al-hisn-maze", slug: "al-hisn-maze-2026",
+    title: { en: "Al Hisn Maze", ar: "متاهة الحصن" },
+    summary: { en: "Riyadh Season obstacle challenge for adults (18+). SAR 150.", ar: "تحدي عقبات في موسم الرياض للكبار (18+). 150 ريال." },
+    description: { en: "A timed obstacle maze for adults. WeBook lists it from 20 November to 19 December at SAR 150; another guide says it ended 28 November, so check WeBook before you go.", ar: "متاهة عقبات بالوقت للكبار. ويبوك يذكر أنها من 20 نوفمبر إلى 19 ديسمبر بسعر 150 ريال، ودليل آخر يقول إنها انتهت 28 نوفمبر، فتأكد من ويبوك قبل ما تروح." },
+    venueName: { en: "Riyadh Season", ar: "موسم الرياض" }, area: "downtown", lat: 24.6312, lng: 46.7134,
+    startsAt: d("2026-11-20", "00:00"), endsAt: d("2026-12-20", "00:00"), timeTBA: true,
+    categories: ["sports", "date-night"], price: { kind: "from", amount: 150, note: { en: "18+", ar: "+18" } }, organizer: "Riyadh Season", booking: "https://webook.com/en",
+    photo: null, sourceUrl: "https://webook.com/blog/riyadh-season-2026-dates-zones-tickets/", checkedAt: C
+  },
+  {
+    id: "e-talal-alsheikh", slug: "talal-alsheikh-live-dec-10",
+    title: { en: "Talal Alsheikh live", ar: "طلال الشيخ مباشر" },
+    summary: { en: "Stand-up comedy night at the Crowne Plaza Riyadh RDC Hotel.", ar: "أمسية ستاند أب في فندق كراون بلازا الرياض." },
+    description: { en: "Saudi comedian Talal Alsheikh performs on 10 December. Check the listing for times and tickets.", ar: "الكوميدي السعودي طلال الشيخ يقدم عرضه يوم 10 ديسمبر. راجع الإعلان للأوقات والتذاكر." },
+    venueName: { en: "Crowne Plaza Riyadh RDC Hotel", ar: "فندق كراون بلازا الرياض" }, area: "north", lat: 24.7556, lng: 46.6638,
+    startsAt: d("2026-12-10", "00:00"), endsAt: d("2026-12-11", "00:00"), timeTBA: true,
+    categories: ["comedy", "date-night"], price: { kind: "tba" }, organizer: "Organizer listing",
+    photo: null, sourceUrl: "https://calendar.scoopempire.com/events/riyadh/", checkedAt: C
+  },
+  {
+    id: "e-riyadh-derby-dec", slug: "riyadh-derby-al-nassr-al-hilal-december-2026",
+    title: { en: "Riyadh Derby: Al Nassr vs Al Hilal", ar: "ديربي الرياض: النصر ضد الهلال" },
+    summary: { en: "The capital derby, Round 17 of the Saudi Pro League. Date and stadium being confirmed.", ar: "ديربي العاصمة، الجولة 17 من دوري روشن. التاريخ والملعب بانتظار التأكيد." },
+    description: { en: "Listings give 10 or 11 December at Al-Awwal Park, and reports say it may move to King Fahd Sports City Stadium. Tickets go on sale through the official league and club channels once confirmed.", ar: "الإعلانات تذكر 10 أو 11 ديسمبر في ملعب الأول بارك، وتقارير تقول إنه قد ينتقل إلى استاد مدينة الملك فهد الرياضية. التذاكر تُطرح عبر القنوات الرسمية بعد التأكيد." },
+    venueName: { en: "Al-Awwal Park (venue may change)", ar: "الأول بارك (قد يتغير الملعب)" }, area: "north", lat: 24.7890, lng: 46.6380,
+    startsAt: d("2026-12-10", "00:00"), endsAt: d("2026-12-12", "00:00"), timeTBA: true,
+    categories: ["sports"], price: { kind: "tba" }, organizer: "Saudi Pro League", booking: "https://www.spl.com.sa/en",
+    photo: photo("stadium"), sourceUrl: "https://worldsoccertalk.com/news/cristiano-ronaldo-reportedly-set-to-see-al-nassr-vs-al-hilal-derby-in-spl-moved-from-al-awwal-park/", checkedAt: C, featured: true
   },
   {
     id: "e-turaif-evenings", slug: "at-turaif-evenings", placeId: "p-at-turaif",
