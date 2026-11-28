@@ -6,6 +6,12 @@ import { PLACES } from "./data/places";
 import { AREAS, CATEGORIES } from "./data/taxonomy";
 import type { EventItem, Place } from "./types";
 import { isLive, overlaps, scopeRange, type Scope } from "./time";
+import { nearestStation } from "./metro";
+
+const withMetro = <T extends { lat: number; lng: number; metro?: unknown }>(x: T): T => {
+  const n = nearestStation(x.lat, x.lng, 1.2);
+  return { ...x, metro: n ? { station: n.station, walkMin: n.walkMin } : null };
+};
 
 const SEED_VERSION = "2026-11-28.2";
 
@@ -31,17 +37,17 @@ type Row<T> = { data: T; status: string; featured: boolean; sponsored?: boolean;
 const merge = <T extends object>(r: Row<T>): T => ({ ...r.data, status: r.status, featured: r.featured, sponsored: r.sponsored, ownerId: r.owner_id, createdAt: r.created_at } as T);
 
 export const allEvents = cache(async (includeAll = false): Promise<EventItem[]> => {
-  if (!hasDb) return EVENTS.map(e => ({ ...e, status: "published" }));
+  if (!hasDb) return EVENTS.map(e => withMetro({ ...e, status: "published" as const }));
   await ensureSeed();
   const rows = await q<Row<EventItem>>(`select data, status, featured, sponsored, owner_id, created_at from events ${includeAll ? "" : "where status = 'published'"} order by starts_at`);
-  return rows.map(merge);
+  return rows.map(merge).map(withMetro);
 });
 
 export const allPlaces = cache(async (includeAll = false): Promise<Place[]> => {
-  if (!hasDb) return PLACES.map(p => ({ ...p, status: "published" }));
+  if (!hasDb) return PLACES.map(p => withMetro({ ...p, status: "published" as const }));
   await ensureSeed();
   const rows = await q<Row<Place>>(`select data, status, featured, owner_id, created_at from places ${includeAll ? "" : "where status = 'published'"}`);
-  return rows.map(merge);
+  return rows.map(merge).map(withMetro);
 });
 
 export type EventFilter = { scope?: Scope; date?: string; cat?: string; area?: string; free?: boolean; metro?: boolean; q?: string; now?: Date };
@@ -57,14 +63,13 @@ export function matchText(hay: string, needle: string) {
 export async function findEvents(f: EventFilter = {}) {
   const now = f.now ?? new Date();
   const range = scopeRange(f.scope ?? "all", now, f.date);
-  const places = await allPlaces();
   const list = (await allEvents()).filter(e => {
     if (new Date(e.endsAt) <= now) return false;
     if (f.scope === "now" ? !isLive(e, now) : !overlaps(e, range)) return false;
     if (f.cat && !e.categories.includes(f.cat)) return false;
     if (f.area && e.area !== f.area) return false;
     if (f.free && e.price.kind !== "free") return false;
-    if (f.metro && !places.find(p => p.id === e.placeId)?.metro) return false;
+    if (f.metro && !e.metro) return false;
     if (f.q) {
       const hay = [e.title.en, e.title.ar, e.summary.en, e.summary.ar, e.venueName.en, e.venueName.ar, e.area, ...e.categories, e.price.kind === "free" ? "free مجاني" : ""].join(" ");
       if (!matchText(hay, f.q)) return false;

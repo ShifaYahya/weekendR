@@ -6,6 +6,7 @@ import { findPlaces } from "@/lib/repo";
 import { METRO_LINES, stationBySlug } from "@/lib/data/taxonomy";
 import { MetroSearch } from "@/components/MetroSearch";
 import { METRO_STATIONS } from "@/lib/data/taxonomy";
+import { stationInfo } from "@/lib/metro";
 
 export const metadata: Metadata = { title: "Riyadh Metro guide: what's near every station" };
 
@@ -21,13 +22,14 @@ export default async function Metro() {
         <MetroSearch stations={METRO_STATIONS.map(s => ({ slug: s.slug, name: s.name[l], lines: s.lines }))} placeholder={d.metro.search} colors={Object.fromEntries(METRO_LINES.map(x => [x.id, x.color]))} />
       </header>
 
+      <h2 className="section-title -mb-4">{l === "ar" ? "أكثر المحطات حيوية" : "Busiest stations for going out"}</h2>
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {[...withPlaces.entries()].sort((a, b) => b[1] - a[1]).map(([slug, n]) => {
+        {METRO_STATIONS.map(st => [st.slug, withPlaces.get(st.slug) ?? 0] as [string, number]).sort((a, b) => (b[1] * 3 + (stationInfo(b[0])?.near.length ?? 0)) - (a[1] * 3 + (stationInfo(a[0])?.near.length ?? 0))).slice(0, 9).map(([slug, n]) => {
           const s = stationBySlug(slug)!;
           return (
             <Link key={slug} href={`/metro/${slug}`} className="card p-4 flex items-center gap-4 hover:shadow-lift hover:-translate-y-0.5 transition">
               <span className="grid place-items-center size-12 rounded-2xl bg-plum text-cream"><TrainFront className="size-6" /></span>
-              <span className="min-w-0 flex-1"><span className="block font-display font-extrabold text-lg">{s.name[l]}</span><span className="text-sm text-muted">{n} {l === "ar" ? "أماكن قريبة" : n === 1 ? "place nearby" : "places nearby"}</span></span>
+              <span className="min-w-0 flex-1"><span className="block font-display font-extrabold text-lg">{s.name[l]}</span><span className="text-sm text-muted">{n + (stationInfo(slug)?.near.length ?? 0)} {l === "ar" ? "مكان قريب" : "things nearby"}</span></span>
               <span className="flex flex-col gap-1">{s.lines.map(id => <i key={id} className="h-1.5 w-7 rounded-full" style={{ background: METRO_LINES.find(x => x.id === id)!.color }} />)}</span>
             </Link>
           );
@@ -43,7 +45,7 @@ export default async function Metro() {
               <ol className="relative inline-flex min-w-max items-start gap-0 pt-2">
                 <span aria-hidden className="absolute start-12 end-12 top-[17px] h-1.5 rounded-full" style={{ background: line.color }} />
                 {line.stations.map(slug => {
-                  const s = stationBySlug(slug)!; const ix = s.lines.length > 1; const has = withPlaces.has(slug);
+                  const s = stationBySlug(slug)!; const ix = s.lines.length > 1; const has = withPlaces.has(slug) || (stationInfo(slug)?.near.length ?? 0) > 0;
                   return (
                     <li key={slug} className="relative w-24 shrink-0 text-center">
                       <Link href={`/metro/${slug}`} className="group flex flex-col items-center gap-2 px-1">
@@ -59,7 +61,7 @@ export default async function Metro() {
             </div>
           </div>
         ))}
-        <p className="text-sm text-muted">{l === "ar" ? "المصدر: مقالات مسارات مترو الرياض في ويكيبيديا، تمت المراجعة 28 نوفمبر 2026. النقطة الوردية = أماكن مدرجة قريبة." : "Source: the Riyadh Metro line articles on Wikipedia, checked 28 Nov 2026. A pink dot means we list places nearby."}</p>
+        <p className="text-sm text-muted">{l === "ar" ? "المصدر: مقالات مسارات مترو الرياض في ويكيبيديا، تمت المراجعة 28 نوفمبر 2026. النقطة الوردية = معالم أو أماكن قريبة مشيًا. اضغط أي محطة." : "Source: the Riyadh Metro line articles on Wikipedia, checked 28 Nov 2026. A pink dot means there are landmarks or listings within walking distance. Tap any station."}</p>
       </section>
     </div>
   );

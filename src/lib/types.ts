@@ -78,6 +78,7 @@ export type EventItem = {
   endsAt: string;
   dailyHours?: { open: string; close: string } | null; // for multi-day runs
   timeTBA?: boolean;         // source gives dates but no confirmed time
+  metro?: NearMetro | null;  // computed from coordinates
   categories: string[];
   price: Price;
   organizer: string;

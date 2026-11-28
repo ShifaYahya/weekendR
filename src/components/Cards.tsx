@@ -12,7 +12,7 @@ const areaName = (slug: string, l: Locale) => AREAS.find(a => a.slug === slug)?.
 
 export function EventCard({ e, l, d, metroStation, size = "md" }: { e: EventItem; l: Locale; d: Dict; metroStation?: string | null; size?: "md" | "lg" }) {
   const live = isLive(e);
-  const st = metroStation ? stationBySlug(metroStation) : null;
+  const st = (metroStation ?? e.metro?.station) ? stationBySlug((metroStation ?? e.metro?.station)!) : null;
   return (
     <article className="group relative">
       <Link href={`/events/${e.slug}`} className="block card overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-lift focus-visible:-translate-y-1">
