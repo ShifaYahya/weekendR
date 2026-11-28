@@ -24,6 +24,7 @@ export default async function Home() {
     findEvents({ scope: "today" }), findEvents({ scope: "week" }), findEvents({ scope: "now" }), dayCounts(7),
     findEvents({ scope: "week", free: true }), findPlaces(), stats()
   ]);
+  const shopping = await findEvents({ scope: "all", cat: "shopping" });
   const user = await currentUser();
   const forYou = user ? await recommendFor(user.id) : [];
   const pool = today.length >= 4 ? today : week;
@@ -102,6 +103,13 @@ export default async function Home() {
           <SectionHead title={d.home.free} eyebrow={d.card.free} href="/explore?when=week&free=1" more={d.home.seeAll} />
           <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[...free.slice(0, 2).map(e => <EventCard key={e.id} e={e} l={l} d={d} />), ...places.filter(p => p.price.kind === "free").slice(0, 4 - Math.min(2, free.length)).map(p => <PlaceCard key={p.id} p={p} l={l} d={d} />)]}
+          </Stagger>
+        </section>
+
+        <section>
+          <SectionHead title={l === "ar" ? "أسواق وتسوق" : "Markets & shopping"} eyebrow={l === "ar" ? "بوتيكات، أسواق، أوتلت" : "Pop-ups, souqs, outlets"} href="/explore?cat=shopping&when=all" more={d.home.seeAll} />
+          <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[...shopping.slice(0, 3).map(e => <EventCard key={e.id} e={e} l={l} d={d} />), ...places.filter(p => p.categories.includes("shopping")).slice(0, Math.max(1, 4 - Math.min(3, shopping.length))).map(p => <PlaceCard key={p.id} p={p} l={l} d={d} />)]}
           </Stagger>
         </section>
 

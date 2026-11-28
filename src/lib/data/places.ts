@@ -237,6 +237,32 @@ export const PLACES: Place[] = [
     price: { kind: "free" }, metro: { station: "kafd", walkMin: 3 },
     photo: photo("kafd"), sourceUrl: "https://en.wikipedia.org/wiki/King_Abdullah_Financial_District", checkedAt: C, tags: ["free", "walk"]
   },
+  {
+    id: "p-via-riyadh", slug: "via-riyadh", kind: "shopping",
+    name: { en: "VIA Riyadh", ar: "فيا رياض" },
+    summary: { en: "Riyadh's luxury shopping and dining destination in Al Hada.", ar: "وجهة التسوق والمطاعم الفاخرة في الرياض بحي الهدا." },
+    description: {
+      en: "An upscale open-air complex with 32 destinations: designer boutiques, restaurants, cafés, lounges, a cinema and a five-star hotel. A Riyadh Season venue all season long.",
+      ar: "مجمع فاخر في الهواء الطلق فيه 32 وجهة: متاجر مصممين ومطاعم ومقاهٍ وصالات وسينما وفندق خمس نجوم. ضمن وجهات موسم الرياض طوال الموسم."
+    },
+    area: "olaya", categories: ["shopping", "food", "date-night"], lat: 24.6680, lng: 46.6230,
+    price: { kind: "free", note: { en: "Free to walk in", ar: "الدخول مجاني" } }, priceLevel: 4,
+    photo: null, sourceUrl: "https://en.wikipedia.org/wiki/VIA_Riyadh", checkedAt: C, tags: ["luxury", "shopping"]
+  },
+  {
+    id: "p-the-groves", slug: "the-groves", kind: "zone",
+    name: { en: "The Groves", ar: "ذا قروفز" },
+    summary: { en: "Pop-up boutiques, restaurants and shows under the trees at Hizam Park.", ar: "متاجر مؤقتة ومطاعم وعروض تحت الأشجار في حديقة الحزام." },
+    description: {
+      en: "Riyadh Season's garden zone for niche shops, pop-ups and dinner. General admission SAR 48 on weekdays and SAR 58 on weekends, in The Groves app.",
+      ar: "منطقة حدائق موسم الرياض للمتاجر المتخصصة والمحلات المؤقتة والعشاء. الدخول 48 ريالًا أيام الأسبوع و58 ريالًا بالويكند عبر تطبيق ذا قروفز."
+    },
+    area: "north", categories: ["shopping", "date-night", "food"], lat: 24.7900, lng: 46.6000,
+    price: { kind: "from", amount: 48, note: { en: "SAR 58 on weekends", ar: "58 ريال بالويكند" } },
+    hours: [{ days: [0, 1, 2, 3], open: "16:00", close: "00:00" }],
+    hoursNote: { en: "Sun–Wed 4pm–midnight; later on Thu and Fri.", ar: "الأحد–الأربعاء 4 العصر حتى 12 الليل؛ لوقت أطول الخميس والجمعة." },
+    photo: null, sourceUrl: "https://whatsonsaudiarabia.com/2026/11/the-groves-2026-has-just-opened-its-doors/", checkedAt: C, tags: ["riyadh-season", "pop-up"]
+  },
   // cafés: names and districts from 2026 café guides; prices shown as a level, not invented figures
   {
     id: "p-camel-step", slug: "camel-step-olaya", kind: "cafe",

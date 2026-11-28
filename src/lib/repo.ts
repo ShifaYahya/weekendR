@@ -7,7 +7,7 @@ import { AREAS, CATEGORIES } from "./data/taxonomy";
 import type { EventItem, Place } from "./types";
 import { isLive, overlaps, scopeRange, type Scope } from "./time";
 
-const SEED_VERSION = "2026-11-28.1";
+const SEED_VERSION = "2026-11-28.2";
 
 /** Insert built-in listings once per seed version. Admin edits are kept (on conflict do nothing). */
 const ensureSeed = cache(async () => {

@@ -55,11 +55,11 @@ export const EVENTS: EventItem[] = [
     title: { en: "AlDirah Winter", ar: "شتاء الديرة" },
     summary: { en: "Riyadh Season comes to the old city around Masmak and Souq Al Zal. Free entry.", ar: "موسم الرياض في وسط المدينة القديم حول المصمك وسوق الزل. دخول مجاني." },
     description: {
-      en: "The AlDirah Winter zone brings heritage markets, performances and food stalls to downtown's historic squares. Entry is free. Take the metro to Qasr Al-Hokm (Blue and Orange lines) and walk in.",
+      en: "The AlDirah Winter zone runs for 128 days from 1 November and brings heritage markets, performances and food stalls to downtown's historic squares. Entry is free. Take the metro to Qasr Al-Hokm (Blue and Orange lines) and walk in.",
       ar: "تجلب منطقة شتاء الديرة أسواقًا تراثية وعروضًا وأكشاك طعام إلى ساحات وسط الرياض التاريخية. الدخول مجاني. خذ المترو إلى محطة قصر الحكم (المساران الأزرق والبرتقالي)."
     },
     venueName: { en: "AlDirah, downtown", ar: "الديرة، وسط الرياض" }, area: "downtown", lat: 24.6310, lng: 46.7140,
-    startsAt: d("2026-11-01", "16:00"), endsAt: d("2027-03-31", "00:00"), timeTBA: true,
+    startsAt: d("2026-11-01", "16:00"), endsAt: d("2027-03-09", "00:00"), timeTBA: true,
     categories: ["culture", "family", "food", "shopping"], price: { kind: "free" },
     organizer: "Riyadh Season", booking: "https://webook.com/en", photo: photo("deera"),
     sourceUrl: "https://webook.com/blog/riyadh-season-2026-dates-zones-tickets/", checkedAt: C
@@ -198,6 +198,59 @@ export const EVENTS: EventItem[] = [
     startsAt: d("2026-12-31", "00:00"), endsAt: d("2027-01-01", "02:00"), timeTBA: true,
     categories: ["music", "date-night"], price: { kind: "tba" }, organizer: "Riyadh Season",
     photo: photo("fireworks"), sourceUrl: "https://www.visitsaudi.com/en/riyadh/riyadh-season", checkedAt: C
+  },
+  {
+    id: "e-the-groves", slug: "the-groves-2026", placeId: "p-the-groves",
+    title: { en: "The Groves", ar: "ذا قروفز" },
+    summary: { en: "A leafy evening hideaway of boutique pop-up shops, restaurants and circus shows.", ar: "مكان مسائي بين الأشجار فيه متاجر مؤقتة ومطاعم وعروض سيرك." },
+    description: {
+      en: "The Groves is back for Riyadh Season, this year at Hizam Park in Ar Rafiah. Expect niche retail stores, pop-ups, restaurants and live shows under the trees. General admission is SAR 48 on weekdays and SAR 58 on weekends, booked in The Groves app; some attractions cost extra. Open 4pm to midnight Sunday to Wednesday, later on Thursdays and Fridays.",
+      ar: "يعود ذا قروفز في موسم الرياض، هذه السنة في حديقة الحزام بالرفيعة. متاجر متخصصة ومحلات مؤقتة ومطاعم وعروض حية تحت الأشجار. الدخول 48 ريالًا أيام الأسبوع و58 ريالًا في الويكند عبر تطبيق ذا قروفز، وبعض الفعاليات برسوم إضافية. من 4 العصر حتى منتصف الليل من الأحد للأربعاء، ولوقت أطول الخميس والجمعة."
+    },
+    venueName: { en: "Hizam Park, Ar Rafiah", ar: "حديقة الحزام، الرفيعة" }, area: "north", lat: 24.7900, lng: 46.6000,
+    startsAt: d("2026-11-08", "16:00"), endsAt: d("2027-03-31", "00:00"), dailyHours: { open: "16:00", close: "00:00" },
+    categories: ["shopping", "date-night", "food"], price: { kind: "from", amount: 48, note: { en: "Weekdays; SAR 58 weekends", ar: "أيام الأسبوع؛ 58 ريال بالويكند" } },
+    organizer: "Riyadh Season", booking: null, photo: null,
+    sourceUrl: "https://whatsonsaudiarabia.com/2026/11/the-groves-2026-has-just-opened-its-doors/", checkedAt: C, featured: true
+  },
+  {
+    id: "e-farmers-market", slug: "riyadh-farmers-market-2026",
+    title: { en: "Riyadh Farmers Market", ar: "سوق المزارعين بالرياض" },
+    summary: { en: "New this season: Saudi produce, flowers, honey, spices and handmade crafts. Opens 18 December.", ar: "جديد هذا الموسم: منتجات سعودية وزهور وعسل وبهارات وحرف يدوية. يفتح 18 ديسمبر." },
+    description: {
+      en: "A new Riyadh Season zone celebrating Saudi farms, with sections for plants and flowers; spices, honey and jam; fruit and vegetables; and an arts and crafts market, plus seasonal food. It opens on 18 December. The venue and closing date haven't been announced yet; we'll update this page when they are.",
+      ar: "منطقة جديدة في موسم الرياض تحتفي بالمزارع السعودية، فيها أقسام للنباتات والزهور، والبهارات والعسل والمربى، والخضار والفواكه، وسوق للفنون والحرف، مع أكل موسمي. يفتح 18 ديسمبر. المكان وتاريخ الإغلاق لم يُعلنا بعد، وبنحدّث الصفحة أول ما ينعلنون."
+    },
+    venueName: { en: "Venue to be announced", ar: "المكان يُعلن لاحقًا" }, area: "north", lat: 24.7136, lng: 46.6753,
+    startsAt: d("2026-12-18", "00:00"), endsAt: d("2027-03-31", "00:00"), timeTBA: true,
+    categories: ["shopping", "food", "family", "outdoor"], price: { kind: "tba" }, organizer: "Riyadh Season",
+    photo: photo("dates"), sourceUrl: "https://ksaexpats.com/riyadh-season-guide/", checkedAt: C
+  },
+  {
+    id: "e-deal-expo", slug: "deal-expo-mega-outlet-2026",
+    title: { en: "Deal Expo: Mega Outlet & Shoppers Exhibition", ar: "معرض ديل إكسبو: الأوتلت الكبير للمتسوقين" },
+    summary: { en: "A big outlet-style shopping fair with special offers and family entertainment.", ar: "معرض تسوق بأسلوب الأوتلت مع عروض خاصة وترفيه للعائلة." },
+    description: {
+      en: "Deal Expo brings brands, discounts and family activities under one roof at the Riyadh International Convention & Exhibition Center. Listings give 26–29 December; one promoter says 26–28, so confirm with the organizer before you go.",
+      ar: "يجمع ديل إكسبو العلامات التجارية والتخفيضات وأنشطة العائلة تحت سقف واحد في مركز الرياض الدولي للمؤتمرات والمعارض. التواريخ المعلنة 26–29 ديسمبر، وأحد المروجين يذكر 26–28، فتأكد من المنظم قبل الذهاب."
+    },
+    venueName: { en: "Riyadh International Convention & Exhibition Center", ar: "مركز الرياض الدولي للمؤتمرات والمعارض" }, area: "north", lat: 24.7560, lng: 46.6640,
+    startsAt: d("2026-12-26", "00:00"), endsAt: d("2026-12-30", "00:00"), timeTBA: true,
+    categories: ["shopping", "family"], price: { kind: "tba" }, organizer: "Deal Expo",
+    photo: null, sourceUrl: "https://www.tradefairdates.com/Deal-Expo-M9028/Riyadh.html", checkedAt: C
+  },
+  {
+    id: "e-qaisariah", slug: "al-qaisariah-market-aldirah",
+    title: { en: "Al Qaisariah market & Samri nights", ar: "سوق القيصرية وليالي السامري" },
+    summary: { en: "Old-Riyadh market stalls, Najdi food and Samri music in the AlDirah zone. Free entry.", ar: "بسطات سوق الرياض القديم وأكل نجدي وسامري في منطقة الديرة. الدخول مجاني." },
+    description: {
+      en: "Part of AlDirah Winter: browse the Al Qaisariah market and Al Moaiqliah Plaza, then stay for Samri nights, Najdi food and art in historic Riyadh. The zone runs for 128 days from 1 November.",
+      ar: "جزء من شتاء الديرة: تجوّل في سوق القيصرية وساحة المعيقلية، وابقَ لليالي السامري والأكل النجدي والفن في الرياض التاريخية. تستمر المنطقة 128 يومًا من 1 نوفمبر."
+    },
+    venueName: { en: "Al Moaiqliah Plaza, AlDirah", ar: "ساحة المعيقلية، الديرة" }, area: "downtown", lat: 24.6300, lng: 46.7150, placeId: "p-souq-al-zal",
+    startsAt: d("2026-11-01", "16:00"), endsAt: d("2027-03-09", "00:00"), timeTBA: true,
+    categories: ["shopping", "culture", "music", "food"], price: { kind: "free" }, organizer: "Riyadh Season",
+    photo: photo("zal"), sourceUrl: "https://www.listmag.com/en/see-do/events-entertainment/unmissable-events-already-confirmed-for-riyadh-season-3741", checkedAt: C
   },
   {
     id: "e-turaif-evenings", slug: "at-turaif-evenings", placeId: "p-at-turaif",
