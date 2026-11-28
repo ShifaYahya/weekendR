@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Sorbet: golden-hour Riyadh. Plum ink, cream paper, hot pink action, mango + mint accents. */
+:root {
+  --bg: 255 248 243;        /* warm cream paper */
+  --surface: 255 255 255;
+  --sunk: 252 236 228;
+  --ink: 61 31 77;          /* plum */
+  --muted: 118 92 128;
+  --line: 238 221 226;
+  --plum: 61 31 77;
+  --cream: 255 241 232;
+  --pink: 255 77 141;
+  --pink-ink: 194 24 91;
+  --sorbet: 255 175 204;
+  --lilac: 205 180 219;
+  --sky: 159 203 255;
+  --peach: 255 196 168;
+  --mango: 255 183 3;
+  --mint: 46 196 182;
+  --grape: 123 44 191;
+  --ok: 22 150 96;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: 28 14 36; --surface: 42 22 54; --sunk: 35 18 45; --ink: 255 241 232; --muted: 201 176 210; --line: 70 44 84;
+    --pink-ink: 255 140 180; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: 28 14 36; --surface: 42 22 54; --sunk: 35 18 45; --ink: 255 241 232; --muted: 201 176 210; --line: 70 44 84;
+  --pink-ink: 255 140 180; color-scheme: dark;
+}
+
+html { -webkit-tap-highlight-color: transparent; }
+body { @apply bg-bg text-ink font-sans antialiased; text-rendering: optimizeLegibility; }
+h1, h2, h3, h4 { @apply font-display; text-wrap: balance; }
+:focus-visible { outline: 3px solid rgb(var(--grape)); outline-offset: 2px; border-radius: 6px; }
+::selection { background: rgb(var(--sorbet)); color: rgb(var(--plum)); }
+.tabular { font-variant-numeric: tabular-nums; }
+.no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 h-11 font-display font-bold text-[15px] transition active:scale-[.97] disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply btn bg-pink text-white hover:bg-pink-ink; }
+  .btn-plum { @apply btn bg-plum text-cream hover:opacity-90; }
+  .btn-ghost { @apply btn bg-surface text-ink border border-line hover:border-pink/60; }
+  .btn-sm { @apply h-9 px-4 text-sm; }
+  .chip { @apply inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-line bg-surface text-sm font-semibold text-ink transition hover:-translate-y-0.5 hover:border-pink/50 whitespace-nowrap; }
+  .chip[aria-pressed="true"], .chip[data-on="true"] { @apply bg-plum border-plum text-cream; }
+  .card { @apply rounded-xl2 bg-surface border border-line; }
+  .input { @apply w-full h-11 rounded-xl border border-line bg-surface px-4 text-[15px] text-ink placeholder:text-muted/70 outline-none focus:border-pink focus:ring-4 focus:ring-pink/15 transition; }
+  .label { @apply block text-sm font-semibold mb-1.5; }
+  .eyebrow { @apply font-mono text-[11px] uppercase tracking-[.12em] text-pink-ink; }
+  .section-title { @apply font-display font-extrabold text-2xl md:text-3xl tracking-tight; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
